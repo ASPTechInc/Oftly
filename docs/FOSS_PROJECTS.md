@@ -30,6 +30,10 @@ of interest.
   quiz application prepares applicants for the LITUK test which is a requirement for the Indefinite
   Leave to Remain (ILR) in the United Kingdom (UK) or for British citizenship. It was built using
   the Flutter framework and written in Dart.
+  
+- [Oftly](https://github.com/ASPTechInc/Oftly) – _This repository (included for reference)_
+
+  An Expo, React Native and TypeScript application for logging recurring symptoms or events.
 
 - [NovaDesign-app](https://github.com/ASPTechInc/NovaDesign-app) - A Java application that allows
   users to create and share designs for their homes.
@@ -45,10 +49,6 @@ of interest.
 
 - [SteerWise](https://github.com/ASPTechInc/SteerWise) - A smart, voice-guided Flutter app that
   helps new drivers practise turning, roundabouts and more with camera and road simulation.
-
-- [Oftly](https://github.com/ASPTechInc/Oftly) – _This repository (included for reference)_
-
-  An Expo, React Native and TypeScript application for logging recurring symptoms or events.
 
 - [YumMealPrep](https://github.com/ASPTechInc/YumMealPrep) - A daily, weekly and monthly meal
   planning application as well as a receipt book app
