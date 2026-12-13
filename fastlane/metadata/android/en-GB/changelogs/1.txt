@@ -1,0 +1,11 @@
+Initial release of Oftly!
+- One-tap symptom and event logging with notes.
+- 5-second undo for accidental taps.
+- Default and custom categories.
+- Add previous events and edit event times.
+- History with category filters and intervals.
+- Today's statistics, 7-day chart and daily average.
+- Backup & restore with files you control.
+- CSV export via the share sheet.
+- Light and dark mode.
+- Offline and private: no permissions, no tracking.

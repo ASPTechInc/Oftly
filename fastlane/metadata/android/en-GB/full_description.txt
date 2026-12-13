@@ -1,0 +1,15 @@
+Oftly is a free and open-source (FOSS) app for logging recurring symptoms or events, such as sneezing, coughing, nose blowing or hiccups. Tap once when it happens and Oftly saves the time for you.
+
+Key Features:
+- One-tap logging: Record an event instantly, with an optional note.
+- Undo: Fix accidental taps with a 5-second undo.
+- Custom categories: Track anything you like, each with an icon.
+- Add previous events: Log occurrences you forgot to record, at the right date and time.
+- History: Filter by category and see the time between events.
+- Statistics: Today's totals, a 7-day chart and your daily average.
+- Backup & restore: Save a backup file wherever you choose and import it on any phone.
+- CSV export: Share your records as a spreadsheet-ready file.
+- Light and dark mode: Follows your phone's setting.
+- Privacy-first: All data stays on your device. No account, tracking, ads, permissions or internet access.
+
+Oftly does not detect symptoms automatically and is not a medical device; it records events when you tap.
