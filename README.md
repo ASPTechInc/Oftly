@@ -13,7 +13,19 @@
 - [Overview](#overview)
 - [Features](#features)
 - [Screenshots](#screenshots)
+  - [Dark mode](#dark-mode)
+  - [Light mode](#light-mode)
 - [Project structure](#project-structure)
+- [Requirements](#requirements)
+- [Running application](#running-application)
+  - [Run on an Android phone](#run-on-an-android-phone)
+  - [Run on emulator or USB-connected phone (development build)](#run-on-emulator-or-usb-connected-phone-development-build)
+- [Build an installable APK](#build-an-installable-apk)
+- [Data and privacy](#data-and-privacy)
+- [F-Droid metadata](#f-droid-metadata)
+- [Contributing and documentation](#contributing-and-documentation)
+- [Licence](#licence)
+- [Support](#support)
 
 ---
 
