@@ -1,0 +1,13 @@
+# Runs before every commit. Skip it in an emergency with `git commit --no-verify`.
+
+# 1. Lint and format the staged files. Fixes are added to the commit.
+npx lint-staged
+
+# 2. Type check the whole project: a change in one file can break another.
+npm run typecheck
+
+# 3. Run the tests related to the staged source files. CI runs the full suite.
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.ts' '*.tsx' '*.js')
+if [ -n "$files" ]; then
+  npx jest --ci --bail --findRelatedTests --passWithNoTests $files
+fi

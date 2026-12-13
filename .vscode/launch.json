@@ -1,0 +1,57 @@
+{
+  // Run Oftly on Android from the Run and Debug panel (F5).
+  // Each configuration builds the native app, installs it, starts Metro and opens the app.
+  // Expo boots the chosen emulator itself if it is not already running.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Android: run (USB phone first, else emulator)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "bash .vscode/run-android.sh",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "ANDROID_HOME": "${env:HOME}/Android/Sdk"
+      }
+    },
+    {
+      "name": "Android: run on emulator (pick AVD)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npx expo run:android --device ${input:avd}",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "ANDROID_HOME": "${env:HOME}/Android/Sdk"
+      }
+    },
+    {
+      "name": "Android: choose device interactively",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npx expo run:android --device",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "ANDROID_HOME": "${env:HOME}/Android/Sdk"
+      }
+    },
+    {
+      "name": "Android: release build (offline, no Metro)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npx expo run:android --variant release",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "ANDROID_HOME": "${env:HOME}/Android/Sdk"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "avd",
+      "type": "pickString",
+      "description": "Android emulator (AVD) to boot and run on",
+      "options": ["Pixel_9a", "Pixel_5", "Medium_Phone"],
+      "default": "Pixel_9a"
+    }
+  ]
+}
