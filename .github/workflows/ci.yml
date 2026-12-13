@@ -1,0 +1,69 @@
+# CI means Continuous Integration.
+# Runs on every pull request to main:
+#   - Formatting check (Prettier, `npm run format:check`)
+#   - Lint (ESLint, `npm run lint`)
+#   - Unit tests (Jest, `npm test`)
+#   - TypeScript type check and Expo dependency-compatibility check (`npm run check`)
+#   - REUSE licensing check (every file has SPDX copyright and licence information)
+#   - An Android JavaScript bundle build, which catches import/bundling errors
+#     that the type checker cannot see.
+name: CI
+
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+env:
+  EXPO_NO_TELEMETRY: 1 # Don't send Expo CLI usage data from CI
+
+jobs:
+  check:
+    name: Type check & bundle
+    runs-on: ubuntu-latest
+    if: github.actor != 'dependabot[bot]' # Skip the entire workflow for Dependabot pull requests
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Formatting check
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test -- --ci
+
+      - name: Type check, Expo dependency check and FOSS licence check
+        run: npm run check
+
+      - name: Build Android JavaScript bundle
+        run: npx expo export --platform android --output-dir dist
+
+      - name: Security audit (production dependencies)
+        run: npm audit --omit=dev --audit-level=high
+
+  reuse:
+    name: REUSE licensing check
+    runs-on: ubuntu-latest
+    if: github.actor != 'dependabot[bot]'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Every file must declare its copyright and licence, either in an SPDX header or in
+      # REUSE.toml. See https://reuse.software
+      - name: Check REUSE compliance
+        run: pipx run reuse lint

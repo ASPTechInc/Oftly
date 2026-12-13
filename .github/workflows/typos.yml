@@ -1,0 +1,20 @@
+# Copied from https://github.com/rerun-io/rerun_template
+
+# https://github.com/crate-ci/typos
+# Add exceptions to `.typos.toml`
+# Run locally: install typos-cli (e.g. `brew install typos-cli` or a release binary) and run `typos`
+
+name: Spell check
+on: [pull_request]
+
+jobs:
+  run:
+    name: Spell Check
+    runs-on: ubuntu-latest
+    if: github.actor != 'dependabot[bot]' # Skip the entire workflow for Dependabot pull requests
+    steps:
+      - name: Checkout Actions Repository
+        uses: actions/checkout@v7
+
+      - name: Check spelling of entire workspace
+        uses: crate-ci/typos@v1.51.1
