@@ -20,6 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     environment: release
     if: github.actor != 'dependabot[bot]' # Skip the entire workflow for Dependabot pull requests
+    permissions:
+      contents: read
+      actions: write
 
     env:
       GRADLE_USER_HOME: ${{ github.workspace }}/.gradle_home
