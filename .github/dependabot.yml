@@ -36,20 +36,28 @@ updates:
           - "*"
 
     ignore:
-      # These follow the Expo SDK and are upgraded with `npx expo install --fix`.
+      # These follow the Expo SDK and are upgraded with `npx expo install --fix`. Expo pins
+      # react, react-native, react-native-svg and the date-time picker to exact versions, so even
+      # a patch bump fails `npx expo install --check` (run by `npm run check` in CI).
       - dependency-name: "expo"
         update-types: ["version-update:semver-major"]
       - dependency-name: "expo-*"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "react"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
       - dependency-name: "react-native"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
       - dependency-name: "@react-native-community/datetimepicker"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
       - dependency-name: "@types/react"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-native-svg"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
       - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # eslint-config-expo's plugins (eslint-plugin-react, eslint-plugin-import) support ESLint 9
+      # at most. Upgrade ESLint only when eslint-config-expo supports the new major.
+      - dependency-name: "eslint"
         update-types: ["version-update:semver-major"]
 
   # GitHub Actions updates
