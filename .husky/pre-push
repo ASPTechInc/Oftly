@@ -1,0 +1,5 @@
+# Runs before every push. Skip it in an emergency with `git push --no-verify`.
+
+# Run every check CI runs: formatting, lint, type check, Expo dependency versions, licences and
+# the full test suite. The pre-commit hook only checks the staged files.
+npm run verify

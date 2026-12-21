@@ -202,6 +202,14 @@ Prettier owns formatting and ESLint's formatting rules are turned off. Markdown 
 formatted by Prettier (see `.prettierignore`): they are wrapped by hand. In an emergency, skip the
 hook with `git commit --no-verify`; CI still runs every check.
 
+### Pre-push hook
+
+`npm install` also sets up a pre-push hook (`.husky/pre-push`). Before each push it runs
+`npm run verify`: Prettier and ESLint on the whole repo, the type check, `expo install --check`,
+the licence check and the full Jest suite. It takes about a minute. If it fails on
+`expo install --check` right after pulling, run `npm ci` to bring `node_modules` up to the
+lockfile. In an emergency, skip it with `git push --no-verify`; CI still runs every check.
+
 ---
 
 ## Upgrading dependencies

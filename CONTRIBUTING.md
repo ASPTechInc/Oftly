@@ -135,8 +135,10 @@ npx expo export --platform android
 Then try your change in the app, in both light and dark mode for UI changes.
 
 A pre-commit hook, set up by `npm install`, lints and formats the files you commit, type checks
-the project and runs the related tests, so most problems are caught before they reach CI. See
-[Pre-commit hook](docs/DEVELOPER_NOTES.md#pre-commit-hook) in the developer notes.
+the project and runs the related tests. A pre-push hook runs `npm run verify`, the full set of CI
+checks, so most problems are caught before they reach CI. See
+[Pre-commit hook](docs/DEVELOPER_NOTES.md#pre-commit-hook) and
+[Pre-push hook](docs/DEVELOPER_NOTES.md#pre-push-hook) in the developer notes.
 
 ### Tests
 
