@@ -5,10 +5,10 @@
 /**
  * A stand-in for the parts of `expo-sqlite` that src/db.ts uses, backed by a real
  * in-memory SQLite database from Node's built-in `node:sqlite`. This lets the database
- * tests run the app's actual SQL (constraints, transactions, collation) without a device.
+ * tests run the application's actual SQL (constraints, transactions, collation) without a device.
  *
  * Databases are kept by name, so opening "oftly.db" twice returns the same data, like the
- * app restarting. ":memory:" always opens a new, separate database, as in expo-sqlite.
+ * application restarting. ":memory:" always opens a new, separate database, as in expo-sqlite.
  * Call `resetDatabases()` between tests for a clean slate.
  */
 

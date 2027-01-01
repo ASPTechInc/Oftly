@@ -46,7 +46,7 @@ const light: Palette = {
   toastAction: "#FFA27F",
 };
 
-// Dark mode is built on the app icon's deep navy (#16233A, used for cards).
+// Dark mode is built on the application icon's deep navy (#16233A, used for cards).
 const dark: Palette = {
   bg: "#101B2E",
   card: "#16233A",
@@ -359,7 +359,7 @@ export function parseThemePreference(value: string | null): ThemePreference {
 }
 
 /**
- * Overrides the app's colour scheme. This changes what useColorScheme() returns everywhere,
+ * Overrides the application's colour scheme. This changes what useColorScheme() returns everywhere,
  * including native views such as the date/time picker, so no extra context is needed.
  */
 export function applyThemePreference(pref: ThemePreference) {

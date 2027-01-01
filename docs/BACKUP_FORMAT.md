@@ -5,7 +5,7 @@
 This document specifies the file that Oftly writes with **Settings --> Export backup** or
 **Share backup file** and reads with **Settings --> Import backup**. It is published so that other
 programs can read your Oftly data and produce files that Oftly can import. Your data is never
-locked into the app.
+locked into the application.
 
 The key words "MUST", "SHOULD" and "MAY" are used as described in
 [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
@@ -16,7 +16,7 @@ The key words "MUST", "SHOULD" and "MAY" are used as described in
   be opened with any SQLite tool, such as the `sqlite3` command-line program or DB Browser for
   SQLite.
 - Oftly names files `oftly-backup-YYYY-MM-DD.db`. The name has no meaning; readers MUST NOT rely
-  on it, and Oftly recognises a backup by its contents.
+  on it and Oftly recognises a backup by its contents.
 - Backups are not encrypted. Anyone with the file can read it.
 - The file has its simple tables. It is not a copy of Oftly's internal database, whose layout
   may change between versions.
@@ -49,7 +49,7 @@ One row per key. Values are text.
 | `name`      | 1–40 characters after trimming whitespace. Unique, ignoring case.                |
 | `emoji`     | Shown when the category has no usable `icon`. Empty means `📌`. At most 16 UTF-16 code units. |
 | `isDefault` | `1` for Oftly's starter categories (sorted first), otherwise `0`.                |
-| `icon`      | Optional. A [Lucide](https://lucide.dev/icons/) icon name such as `heart-pulse`: lowercase letters, digits and `-`, at most 40 characters. `NULL`, or a name the reader doesn't offer, means show `emoji`. |
+| `icon`      | Optional. A [Lucide](https://lucide.dev/icons/) icon name such as `heart-pulse`: lowercase letters, digits and `-`, at most 40 characters. `NULL` or a name the reader doesn't offer means show `emoji`. |
 
 ### events
 
@@ -87,11 +87,11 @@ A programme that reads Oftly backups (Oftly's reader is `readBackupDatabase` in
 [`src/backup.ts`](../src/backup.ts)):
 
 - MUST reject the file if it is not a SQLite database, lacks one of the three tables, `app` is not
-  `Oftly`, or `format` is not a positive integer.
+  `Oftly` or `format` is not a positive integer.
 - MUST reject the file if `format` is **greater** than the highest version it understands, rather
-  than guessing. Oftly tells the user to update the app.
-- SHOULD read only the three tables, and not run views or triggers from a file it did not write.
-- SHOULD trim whitespace from names and notes, and treat category names case-insensitively.
+  than guessing. Oftly tells the user to update the application.
+- SHOULD read only the three tables and not run views or triggers from a file it did not write.
+- SHOULD trim whitespace from names and notes and treat category names case-insensitively.
 - SHOULD keep the first of any categories whose names differ only in case.
 - SHOULD create a category (emoji `📌`) for an event whose category is not listed.
 - SHOULD round `occurredAt` to a whole number of milliseconds.

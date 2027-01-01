@@ -47,7 +47,7 @@ describe("before initDatabase", () => {
 });
 
 describe("initDatabase", () => {
-  it("gives Hiccups an icon, and shows the other starter categories by their emoji", async () => {
+  it("gives Hiccups an icon and shows the other starter categories by their emoji", async () => {
     const icons = Object.fromEntries((await getCategories()).map(c => [c.name, c.icon]));
     expect(icons).toEqual({ Coughing: null, Hiccups: "repeat", "Nose blowing": null, Sneezing: null });
   });
@@ -69,7 +69,7 @@ describe("initDatabase", () => {
     await initDatabase();
 
     const icons = Object.fromEntries((await getCategories()).map(c => [c.name, c.icon]));
-    // Only Hiccups has a starter icon; the others, and custom categories, keep showing their emoji.
+    // Only Hiccups has a starter icon; the others and custom categories keep showing their emoji.
     expect(icons).toEqual({ Hiccups: "repeat", Sneezing: null, Coughing: null, Yawning: null });
   });
 
@@ -91,7 +91,7 @@ describe("initDatabase", () => {
     expect(await getEvents()).toEqual([]);
   });
 
-  it("is safe to run again on an existing database (app restart)", async () => {
+  it("is safe to run again on an existing database (application restart)", async () => {
     const id = await addEvent(await categoryId("Sneezing"), at(2026, 6, 15, 8), "");
     await addCategory("Yawning", null);
     await initDatabase();
@@ -113,7 +113,7 @@ describe("categories", () => {
     expect(names).toEqual(["Apple", "Coughing", "headaches", "Hiccups", "Nose blowing", "Sneezing", "zebra"]);
   });
 
-  it("trims the name and emoji, and defaults the emoji to 📌", async () => {
+  it("trims the name and emoji and defaults the emoji to 📌", async () => {
     await addCategory("  Yawning  ", null, " 🥱 ");
     await addCategory("Stretching", null, "   ");
     await addCategory("Blinking", null);
@@ -305,7 +305,7 @@ describe("importBackup", () => {
       expect(result).toEqual({ categoriesAdded: 0, eventsAdded: 1, eventsSkipped: 1 });
     });
 
-    it("trims notes so they match events saved by the app", async () => {
+    it("trims notes so they match events saved by the application", async () => {
       await addEvent(await categoryId("Sneezing"), at(2026, 6, 15, 8), "pollen");
       const result = await importBackup(
         { categories: [], events: [{ category: "Sneezing", occurredAt: at(2026, 6, 15, 8), note: " pollen " }] },
@@ -371,7 +371,7 @@ describe("importBackup", () => {
     expect((await getEvents())[0].id).toBe(id);
   });
 
-  it("restores a backup made by the app into a fresh installation", async () => {
+  it("restores a backup made by the application into a fresh installation", async () => {
     await addCategory("Yawning", null, "🥱");
     await addEvent(await categoryId("Yawning"), at(2026, 6, 15, 9), "tired");
     await addEvent(await categoryId("Sneezing"), at(2026, 6, 15, 8), 'with "quotes", commas');

@@ -7,7 +7,7 @@ import { Text } from "react-native";
 import { CATEGORY_ICONS, isCategoryIconName } from "../icons";
 
 /**
- * A category's Lucide icon. Categories created before icons existed, or restored from a backup
+ * A category's Lucide icon. Categories created before icons existed or restored from a backup
  * with an icon this version doesn't know, have no usable icon and show their emoji instead.
  */
 export function CategoryIcon({

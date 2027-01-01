@@ -35,11 +35,11 @@ better for everyone.
 New to the project? Issues labelled
 [`good first issue`](https://github.com/ASPTechInc/Oftly/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 are small, well-defined tasks that don't need deep knowledge of the codebase. Comment on one to say
-you're working on it so nobody duplicates the effort, and ask questions in the issue if anything is
+you're working on it so nobody duplicates the effort and ask questions in the issue if anything is
 unclear.
 
 Maintainers: when filing a good first issue, include which file(s) to look at, what "done" looks
-like, and how to test it.
+like and how to test it.
 
 ---
 
@@ -55,7 +55,7 @@ Oftly should work with TalkBack and with large font sizes. When adding or changi
 - Offer an `accessibilityActions` alternative for long-press-only actions.
 - Don't set fixed heights on containers that hold text. Use `maxFontSizeMultiplier` only on
   decorative text such as emoji or icons, never on body text.
-- Test with TalkBack on, and with **Settings --> Display --> Font size** at its largest.
+- Test with TalkBack on and with **Settings --> Display --> Font size** at its largest.
 
 ---
 
@@ -74,13 +74,13 @@ See the [project structure in the README](/README.md#project-structure) and the
 
 ---
 
-## Running the app
+## Running the application
 
 ```bash
 npx expo start
 ```
 
-Scan the QR code with **Expo Go** on an Android phone, or press `a` to open an Android emulator.
+Scan the QR code with **Expo Go** on an Android phone or press `a` to open an Android emulator.
 
 ---
 
@@ -97,9 +97,9 @@ To keep the project consistent and maintainable:
 - **Formatting**: Prettier formats the code and ESLint checks it; don't format by hand. Markdown
   is wrapped by hand at about 100 characters.
 - **Screens vs. state**: Screens in `src/screens/` receive data and callbacks as props; database
-  access and app state live in `App.tsx` and `src/db.ts`.
+  access and application state live in `App.tsx` and `src/db.ts`.
 - **FOSS and privacy**: Oftly is offline-only and FOSS. Do not add network calls, analytics,
-  crash reporting, ads, Google Play Services/Firebase or any closed-source dependency, and do not
+  crash reporting, ads, Google Play Services/Firebase or any closed-source dependency and do not
   add Android permissions without discussion. See
   [FOSS and privacy principles](/docs/DEVELOPER_NOTES.md#foss-and-privacy-principles).
 - **Backups**: Changes to stored data must keep old backup files importable (see
@@ -117,7 +117,7 @@ To keep the project consistent and maintainable:
 Before opening a pull request, run:
 
 ```bash
-# Everything CI checks: formatting, lint, type check, Expo and licence checks, and the tests
+# Everything CI checks: formatting, lint, type check, Expo and licence checks and the tests
 npm run verify
 
 # Or one at a time:
@@ -132,7 +132,7 @@ npm run check
 npx expo export --platform android
 ```
 
-Then try your change in the app, in both light and dark mode for UI changes.
+Then try your change in the application, in both light and dark mode for UI changes.
 
 A pre-commit hook, set up by `npm install`, lints and formats the files you commit, type checks
 the project and runs the related tests. A pre-push hook runs `npm run verify`, the full set of CI
@@ -143,13 +143,13 @@ checks, so most problems are caught before they reach CI. See
 ### Tests
 
 Tests run with [Jest](https://jestjs.io/) using the `jest-expo` preset. Run one file with
-`npm test -- statistics`, or see coverage with `npm test -- --coverage`.
+`npm test -- statistics` or see coverage with `npm test -- --coverage`.
 
-| Where                                                   | What                                                                                      |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `src/__tests__/*.test.ts`                               | Logic: statistics, formatting, backups, CSV, files, database                              |
-| `src/__tests__/*Screen.test.tsx`, `components.test.tsx` | Each screen and component on its own, with props and callbacks                            |
-| `__tests__/App.test.tsx`                                | The whole app against an in-memory database: recording, undo, editing, categories, import |
+| Where                                                   | What                                                                                              |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `src/__tests__/*.test.ts`                               | Logic: statistics, formatting, backups, CSV, files, database                                      |
+| `src/__tests__/*Screen.test.tsx`, `components.test.tsx` | Each screen and component separately, with props and callbacks                                    |
+| `__tests__/App.test.tsx`                                | The whole application against an in-memory database: recording, undo, editing, categories, import |
 
 - Add or update tests when you change logic in `src/` — especially statistics, time handling,
   the backup format and the database — and when you change what a screen shows or does.
@@ -192,12 +192,12 @@ Please don't post your exported CSV or personal notes; they may contain health i
 
 Before submitting your PR, please ensure:
 
-- [ ] `npm test` passes, and new logic has tests.
+- [ ] `npm test` passes and new logic has tests.
 - [ ] `npm run format:check` and `npm run lint` pass.
 - [ ] `npm run check` passes (including the FOSS licence check).
 - [ ] No new network access, tracking, proprietary dependency or Android permission.
 - [ ] `npx expo export --platform android` succeeds.
-- [ ] You tested the change in the app (light and dark mode for UI changes).
+- [ ] You tested the change in the application (light and dark mode for UI changes).
 - [ ] UI changes have accessibility labels/roles and work with TalkBack and the largest font size.
 - [ ] Your PR description clearly explains the change.
 - [ ] You kept the scope focused and avoided unrelated edits.

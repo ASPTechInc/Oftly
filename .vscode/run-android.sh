@@ -19,12 +19,12 @@ fi
 
 if [[ -n $serial ]]; then
   echo "▶ Using device: $serial ($(adb -s "$serial" shell getprop ro.product.model | tr -d '\r'))"
-  # Let the app reach Metro on the computer at localhost:$PORT.
+  # Let the application reach Metro on the computer at localhost:$PORT.
   adb -s "$serial" reverse "tcp:$PORT" "tcp:$PORT"
   exec npx expo run:android --device "$serial" --port "$PORT"
 fi
 
-# Nothing connected: let Expo boot an emulator, and set up the port forward once it appears.
+# Nothing connected: let Expo boot an emulator and set up the port forward once it appears.
 echo "▶ No device connected; Expo will start an emulator."
 ( adb wait-for-device && adb reverse "tcp:$PORT" "tcp:$PORT" >/dev/null ) &
 exec npx expo run:android --port "$PORT"

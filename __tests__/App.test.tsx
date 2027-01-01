@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-// End-to-end tests of the whole app: real screens, real state in App.tsx and the real SQL in
+// End-to-end tests of the whole application: real screens, real state in App.tsx and the real SQL in
 // src/db.ts, running against an in-memory SQLite database. Only the device's file pickers,
 // share sheet and alert dialogues are replaced.
 
@@ -280,7 +280,7 @@ describe("importing a backup", () => {
 });
 
 describe("saving and sharing a backup", () => {
-  /** Starts the app with two recorded events and opens the Settings tab. */
+  /** Starts the application with two recorded events and opens the Settings tab. */
   async function startWithData() {
     await startApp();
     await record("Sneezing");
@@ -484,7 +484,7 @@ it("asks for a category first when adding a previous event with none", async () 
   expect(screen.queryByRole("header", { name: "Add a previous event" })).not.toBeOnTheScreen();
 });
 
-it("starts a new day when the app returns to the foreground after midnight", async () => {
+it("starts a new day when the application returns to the foreground after midnight", async () => {
   const addListener = jest.spyOn(AppState, "addEventListener");
   await startApp();
   await record("Sneezing");

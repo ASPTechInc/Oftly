@@ -5,12 +5,13 @@
 - [Architecture](#architecture)
 - [Backup file format](#backup-file-format)
 - [Useful commands for developers](#useful-commands-for-developers)
+- [Using a different GitHub account from VS Code](#using-a-different-github-account-from-vs-code)
 - [Upgrading dependencies](#upgrading-dependencies)
 - [Android permissions](#android-permissions)
 - [Publishing on F-Droid](#publishing-on-f-droid)
-- [Updating app version notes](#updating-app-version-notes)
+- [Updating application version notes](#updating-application-version-notes)
 - [Releasing the application](#releasing-the-application)
-- [App icon](#app-icon)
+- [Application icon](#application-icon)
   - [Configuring the icon in app.json](#configuring-the-icon-in-appjson)
   - [Adaptive icon safe zone](#adaptive-icon-safe-zone)
   - [Using GIMP to resize the logo](#using-gimp-to-resize-the-logo)
@@ -25,7 +26,7 @@
 This document describes how Oftly is put together and the day-to-day tasks needed to work on
 and release it. It complements the [README](/README.md) and [CONTRIBUTING](/CONTRIBUTING.md).
 
-Oftly is a **managed Expo** app written in **TypeScript**. There is no committed `android/`
+Oftly is a **managed Expo** application written in **TypeScript**. There is no committed `android/`
 folder: the native project is generated from `app.json` by `npx expo prebuild` when needed
 (Continuous Native Generation). Change native settings (package name, permissions, icon, version)
 in `app.json`, not in generated Gradle or manifest files.
@@ -35,11 +36,11 @@ in `app.json`, not in generated Gradle or manifest files.
 ## FOSS and privacy principles
 
 Oftly is free and open-source software and is built so that users fully control their data.
-Keep these properties when changing the app; CI enforces the ones marked ✔.
+Keep these properties when changing the application; CI enforces the ones marked ✔.
 
 - **Offline only** No feature may make network requests. Release builds have no `INTERNET`
   permission (`plugins/withOfflineRelease.js`), so a network call would simply fail.
-- **No tracking** No analytics, crash reporting, ads, or update checks (do not add `expo-updates`,
+- **No tracking** No analytics, crash reporting, ads or update checks (do not add `expo-updates`,
   `expo-insights`, Firebase or Sentry).
 - **No proprietary code** No Google Play Services, Firebase or closed-source SDKs. ✔ Every
   production dependency must have a free/open-source licence (`npm run licenses`).
@@ -58,7 +59,7 @@ Keep these properties when changing the app; CI enforces the ones marked ✔.
 
 ### State lives in `App.tsx`
 
-`App.tsx` owns all app state (categories, events, the current tab, the undo toast, which modal is
+`App.tsx` owns all application state (categories, events, the current tab, the undo toast, which modal is
 open) and every action that writes to the database. After each write it calls `refresh()`, which
 reloads categories and events from SQLite. Screens are presentational: they receive data and
 callbacks as props.
@@ -71,7 +72,7 @@ callbacks as props.
 | `src/screens/SettingsScreen.tsx`      | Appearance, backup & restore, CSV export, About                   |
 | `src/components/EventEditorModal.tsx` | Shared add-past-event / edit-event form, date-time picker         |
 | `src/components/AddCategoryModal.tsx` | New category form with the icon picker                            |
-| `src/components/CategoryIcon.tsx`     | A category's icon, or its emoji when it has no known icon         |
+| `src/components/CategoryIcon.tsx`     | A category's icon or its emoji when it has no known icon         |
 | `src/components/PrimaryButton.tsx`    | Filled (primary) and outlined (secondary) buttons                 |
 | `src/components/UndoToast.tsx`        | 5-second undo after recording                                     |
 
@@ -81,7 +82,7 @@ A single SQLite database, `oftly.db`, opened with `expo-sqlite`:
 
 - `categories(id, name UNIQUE, emoji, icon, isDefault)` — the four starter categories are inserted
   on first launch only (recorded by the `defaultCategoriesSeeded` setting). Like any other category
-  they can be deleted, and they are not recreated afterwards. `isDefault` only affects sort order.
+  they can be deleted and they are not recreated afterwards. `isDefault` only affects sort order.
   `icon` is a Lucide icon name (see [Icons](#icons-srciconsts)) or `NULL`; a category without a
   known icon shows its `emoji`. Of the starter categories only Hiccups has an icon; the others
   keep their emoji.
@@ -106,7 +107,7 @@ only if the column is missing, so the migration is safe to run on every launch.
 
 `computeStats(events, now)` derives every number shown in the UI in one pass over the events,
 which are sorted newest first. It is memoised on `events` and `now`. `now` ticks every 30 seconds
-and when the app returns to the foreground, so "today" rolls over at midnight without a reload.
+and when the application returns to the foreground, so "today" rolls over at midnight without a reload.
 
 ### Theming (`src/theme.ts`)
 
@@ -132,7 +133,7 @@ with `react-native-svg` (MIT).
   is stored in the database and in backups. Never rename or remove a key: saved categories would
   lose their icon and fall back to their emoji. Adding keys is safe.
 - **Jest** cannot load Lucide's ES-module (`.mjs`) build, so `jest.config.js` maps
-  `lucide-react-native` imports to the package's CommonJS build. The app itself is unaffected.
+  `lucide-react-native` imports to the package's CommonJS build. The application itself is unaffected.
 
 ### Time handling
 
@@ -155,15 +156,15 @@ handling on the emulator, change its zone, e.g. `adb shell cmd alarm set-timezon
 The backup format is a published specification:
 [docs/BACKUP_FORMAT.md](/docs/BACKUP_FORMAT.md). Backups are SQLite `.db` files (format 1).
 `buildBackup` in `src/backup.ts` collects the data, `src/backupDb.ts` writes and reads the
-database file, and `validateBackup` in `src/backup.ts` checks what was read.
+database file and `validateBackup` in `src/backup.ts` checks what was read.
 
 `importBackup` in `src/db.ts` runs in one transaction: either everything is imported or nothing
 changes. **Merge** skips events identical to an existing one (same category, time and note), so
 importing the same file twice is harmless. **Replace** deletes all events and categories first,
-so afterwards the app holds exactly what the backup contains.
+so afterwards the application holds exactly what the backup contains.
 
 When a change would make older versions misread a file (renaming, removing or changing the meaning
-of a field), increment `BACKUP_FORMAT`, update `src/backupDb.ts` and the specification, and note the
+of a field), increment `BACKUP_FORMAT`, update `src/backupDb.ts` and the specification and note the
 change in the CHANGELOG. Backups from a newer format are rejected with a "newer version" message
 instead of being misread. An optional column that older readers ignore, like `categories.icon`,
 needs no new format number: readers must accept files without it.
@@ -194,7 +195,7 @@ needs no new format number: readers must accept files without it.
 (`.husky/pre-commit`). Before each commit it:
 
 1. runs ESLint (with `--fix`) and Prettier on the staged files only, through lint-staged
-   (`.lintstagedrc.js`), and adds the fixes to the commit;
+   (`.lintstagedrc.js`) and adds the fixes to the commit;
 2. type checks the whole project, because a change in one file can break another;
 3. runs the Jest tests related to the staged files (CI runs the full suite).
 
@@ -209,6 +210,50 @@ hook with `git commit --no-verify`; CI still runs every check.
 the licence check and the full Jest suite. It takes about a minute. If it fails on
 `expo install --check` right after pulling, run `npm ci` to bring `node_modules` up to the
 lockfile. In an emergency, skip it with `git push --no-verify`; CI still runs every check.
+
+---
+
+## Using a different GitHub account from VS Code
+
+The GitHub CLI (`gh`) and VS Code store their logins separately, so `gh` and Git can use one account while VS Code
+stays signed in to another.
+
+1. In your browser, sign in to GitHub as the account that has access to this repository. Then log in with `gh` and make
+   Git use that login:
+
+   ```bash
+   gh auth login --hostname github.com --git-protocol https --web
+   gh auth setup-git
+   ```
+
+2. Check the account. The remote should start with `https://github.com/`; with `git@github.com:`, your SSH key decides
+   the account instead.
+
+   ```bash
+   gh auth status
+   git remote -v
+   ```
+
+3. Set the commit author for this repository only, because logging in does not change it:
+
+   ```bash
+   git config user.name "Your Name"
+   git config user.email "you@example.com"
+   ```
+
+If Git still uses the wrong account:
+
+- **VS Code supplies a separate login:** add these to your VS Code _user_ settings (not `.vscode/`) and open a new
+  terminal. Extensions stay signed in.
+
+  ```json
+  "github.gitAuthentication": false,
+  "git.terminalAuthentication": false
+  ```
+
+- **A token overrides `gh`:** if `gh auth status` mentions `GH_TOKEN` or `GITHUB_TOKEN`, run
+  `unset GH_TOKEN GITHUB_TOKEN` and remove it from your shell's startup file.
+- **`gh` has several accounts:** choose one with `gh auth switch --user USERNAME`.
 
 ---
 
@@ -231,13 +276,13 @@ advisory in a build-time dependency of `expo` (`@expo/fingerprint`). Remove the 
 ## Android permissions
 
 `app.json` sets `android.permissions` to `[]` and lists `blockedPermissions` so the APK does not
-request storage, vibration or "draw over other apps" permissions that Expo libraries add by
+request storage, vibration or "draw over other applications" permissions that Expo libraries add by
 default.
 
 `INTERNET` is still in the main manifest because debug builds load JavaScript from Metro. The
 config plugin [`plugins/withOfflineRelease.js`](/plugins/withOfflineRelease.js) writes
 `android/app/src/release/AndroidManifest.xml` during prebuild, which removes `INTERNET` from
-release builds only. Expo Go is unaffected (it is a separate app).
+release builds only. Expo Go is unaffected (it is a separate application).
 
 If a new feature needs a permission, add it to `android.permissions`, remove it from
 `blockedPermissions` and update [PRIVACY_POLICY.md](/PRIVACY_POLICY.md). Think twice: a
@@ -267,11 +312,11 @@ network use (so no anti-features).
   `cd android && ./gradlew assembleRelease`. The offline-release plugin runs during prebuild, so
   F-Droid's build has no `INTERNET` permission either.
 - **Versioning**: F-Droid detects new versions from git tags (`v1.0.0`) and `versionCode` in
-  `app.json`; keep them in step (see [Updating app version notes](#updating-app-version-notes)).
+  `app.json`; keep them in step (see [Updating application version notes](#updating-application-version-notes)).
 - **Submission**: open a merge request against
   [fdroiddata](https://gitlab.com/fdroid/fdroiddata) with a `metadata/com.asptechinc.oftly.yml`
   file describing the build. React Native builds need Node.js in the build environment; follow
-  F-Droid's current guidance for React Native apps when writing the recipe.
+  F-Droid's current guidance for React Native applications when writing the recipe.
 - **Reproducible builds** (optional): if you want F-Droid to ship your signed APK, the build
   must be reproducible; otherwise F-Droid signs the APK with its key. Users cannot switch
   between F-Droid and GitHub builds without reinstalling, because the signatures differ, so tell
@@ -279,7 +324,7 @@ network use (so no anti-features).
 
 ---
 
-## Updating app version notes
+## Updating application version notes
 
 To release a new version:
 
@@ -324,7 +369,9 @@ base64 -i keystore.jks | tr -d '\n' > keystore.base64
 
 ### Create environment secrets in the GitHub repository
 
-In **Settings --> Environments**, create an environment called `release` and add these secrets:
+In **Settings --> Environments**, create an environment called `release` and add these secrets to it. Do
+not add them as repository secrets because the approval described in the next section only protects
+secrets stored in the `release` environment.
 
 ```txt
 KEYSTORE_CONTENT   # contents of keystore.base64
@@ -333,7 +380,22 @@ KEY_ALIAS
 KEY_PASSWORD
 ```
 
-### Create an app release
+### Require approval for each release
+
+With this, the signing key cannot be used until a reviewer agrees, even if someone manages to push a tag. In
+**Settings --> Environments --> release**:
+
+1. Tick **Required reviewers**, add yourself (and anyone else who may approve) and save.
+2. Leave **Prevent self-review** off if you are the only maintainer. Otherwise, you could not approve your
+   releases.
+3. Untick **Allow administrators to bypass configured protection rules**.
+4. Under **Deployment branches and tags**, choose **Selected branches and tags** and add a tag rule `v*`.
+
+After you push a version tag, the workflow stops at **Waiting for review**. Open it under **Actions**,
+check that the tag and commit are yours, then choose **Review deployments --> release --> Approve and
+deploy**.
+
+### Create an application release
 
 Push a tag `v<version>` that matches `expo.version` in `app.json` and points at a commit on
 `main`. The workflow fails if the tag and `app.json` disagree.
@@ -376,7 +438,7 @@ consistently, whichever route you choose. The project does not use Expo's hosted
 
 ---
 
-## App icon
+## Application icon
 
 ### Configuring the icon in app.json
 
@@ -434,7 +496,7 @@ Android launchers apply their mask to adaptive icons:
 ```
 
 Keep the important part of the logo within roughly the central two-thirds of the canvas (about
-680 × 680 of a 1024 × 1024 image, or 350 × 350 of a 512 × 512 one) so that no mask cuts it off.
+680 × 680 of a 1024 × 1024 image or 350 × 350 of a 512 × 512 one) so that no mask cuts it off.
 The steps below work for any canvas size.
 
 ### Using GIMP to resize the logo
@@ -854,6 +916,6 @@ gifsicle -O3 --lossy=80 output.gif -o optimised.gif
 
 ```html
 <p align="center">
-  <img src="optimised.gif" width="600" alt="App demo" />
+  <img src="optimised.gif" width="600" alt="Application demo" />
 </p>
 ```

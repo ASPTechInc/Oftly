@@ -31,7 +31,7 @@ export async function shareBackup(categories: Category[], events: TrackEvent[]) 
 }
 
 /**
- * Lets the user pick a backup file and returns it parsed and validated, or null if
+ * Lets the user pick a backup file and returns it parsed and validated or null if
  * they cancelled. Throws an Error with a user-facing message for invalid files.
  */
 export async function pickBackup(): Promise<Backup | null> {

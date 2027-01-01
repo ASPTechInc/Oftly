@@ -22,7 +22,7 @@ export function makeCategory(overrides: Partial<Category> & Pick<Category, "name
   return { id: nextId++, emoji: "📌", icon: null, isDefault: 0, ...overrides };
 }
 
-/** Sorts newest first, the order the app (and computeStats) expects. */
+/** Sorts newest first, the order the application (and computeStats) expects. */
 export const newestFirst = (events: TrackEvent[]) =>
   [...events].sort((a, b) => b.occurredAt - a.occurredAt || b.id - a.id);
 

@@ -25,7 +25,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 // Dates and times are built by hand, not with toLocaleString, so they read the same on every
-// phone whatever its language setting, and don't vary between Android/ICU versions (which
+// phone whatever its language setting and don't vary between Android/ICU versions (which
 // differ on "Sep" or "Sept" and on the space before AM/PM).
 
 /** 12-hour clock in local time, e.g. "2:33:38 PM". */
@@ -42,7 +42,7 @@ export function formatDate(timestamp: number) {
 }
 
 export function formatRelativeDay(timestamp: number, now: number) {
-  /** "Today · 2:02:10 PM", "Yesterday · …", or "13 Dec, 2026 · 2:02:10 PM". */
+  /** "Today · 2:02:10 PM", "Yesterday · …" or "13 Dec, 2026 · 2:02:10 PM". */
   const today = dayStart(now);
   if (timestamp >= today) return `Today · ${formatTime(timestamp)}`;
   if (timestamp >= addDays(today, -1)) return `Yesterday · ${formatTime(timestamp)}`;

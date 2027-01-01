@@ -7,7 +7,7 @@ export type Category = {
   name: string;
   /** Shown when `icon` is null or not a known icon. */
   emoji: string;
-  /** Lucide icon name (see CATEGORY_ICONS in src/icons.ts), or null for an emoji-only category. */
+  /** Lucide icon name (see CATEGORY_ICONS in src/icons.ts) or null for an emoji-only category. */
   icon: string | null;
   isDefault: number;
 };

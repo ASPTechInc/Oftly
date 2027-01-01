@@ -33,7 +33,7 @@ describe("buildBackup", () => {
     expect(b.exportedAt).toBe("2026-06-15T12:00:00.000Z");
   });
 
-  it("refers to categories by name, not id, and stores isDefault as a boolean", () => {
+  it("refers to categories by name, not id and stores isDefault as a boolean", () => {
     const b = buildBackup(categories, events);
     expect(b.categories).toEqual([
       { name: "Sneezing", emoji: "🤧", icon: "wind", isDefault: true },
@@ -88,8 +88,8 @@ describe("validateBackup", () => {
       ["a list", []],
       ["null", null],
       ["text", "backup"],
-      ["another app's data", backup({ app: "OtherApp" })],
-      ["a missing app field", { ...backup(), app: undefined }],
+      ["another application's data", backup({ app: "OtherApp" })],
+      ["a missing application field", { ...backup(), app: undefined }],
     ])("%s", (_, value) => {
       expect(() => validateBackup(value)).toThrow(/not a Oftly backup/);
     });
@@ -100,7 +100,7 @@ describe("validateBackup", () => {
       expect(() => parse(backup({ format }))).toThrow(/damaged \(unknown format\)/);
     });
 
-    it("rejects backups from a newer version of the app", () => {
+    it("rejects backups from a newer version of the application", () => {
       expect(() => parse(backup({ format: BACKUP_FORMAT + 1 }))).toThrow(/newer version of Oftly/);
     });
   });

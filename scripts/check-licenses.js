@@ -4,15 +4,15 @@
 //
 // SPDX-License-Identifier: MIT
 
-// Fails if any package that ships in the app (production dependency tree) is not under a
-// free/open-source licence. Keeps Oftly eligible for FOSS app stores such as F-Droid.
+// Fails if any package that ships in the application (production dependency tree) is not under a
+// free/open-source licence. Keeps Oftly eligible for FOSS application stores such as F-Droid.
 //
 // Usage: node scripts/check-licenses.js   (also run by `npm run check` and CI)
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
-// SPDX identifiers accepted as free/open source (OSI- or FSF-approved, or open data licences).
+// SPDX identifiers accepted as free/open source (OSI- or FSF-approved or open data licences).
 const ALLOWED = new Set([
   "MIT",
   "MIT-0",
@@ -86,7 +86,7 @@ for (const dir of dirs.split(/\r?\n/).filter(Boolean)) {
 if (problems.length) {
   console.error("Packages without an accepted free/open-source licence:");
   for (const p of problems) console.error(`  - ${p}`);
-  console.error("\nReplace the dependency, or if the licence is FOSS, add its SPDX id to scripts/check-licenses.js.");
+  console.error("\nReplace the dependency. If the licence is FOSS, add its SPDX id to scripts/check-licenses.js.");
   process.exit(1);
 }
 console.log(`Licence check passed: ${seen.size} production packages, all free/open source.`);

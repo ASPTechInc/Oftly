@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-// Every Lucide icon the app uses, imported one file per icon.
+// Every Lucide icon the application uses, imported one file per icon.
 
 import type { LucideIcon } from "lucide-react-native";
 import Activity from "lucide-react-native/icons/activity";
@@ -50,13 +50,13 @@ import Utensils from "lucide-react-native/icons/utensils";
 import Wind from "lucide-react-native/icons/wind";
 import Zap from "lucide-react-native/icons/zap";
 
-// Icons for the app's controls.
+// Icons for the application's controls.
 export { ArrowUpDown, Download, ExternalLink, Info, Plus, Tally5, Trash2 };
 
 /**
  * Icons a category can use, keyed by the Lucide name stored in the database and backups.
- * Names must never be removed or renamed, or saved categories fall back to their emoji;
- * new ones can be added freely. The order here is the order shown in the picker.
+ * Names must never be removed or renamed or saved categories fall back to their emoji.
+ * New ones can be added freely. The order here is the order shown in the picker.
  */
 export const CATEGORY_ICONS = {
   wind: Wind,

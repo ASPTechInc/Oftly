@@ -15,7 +15,7 @@ const MAX_RETRIES = 40; // give up after ~2 s
  *
  * StatusBar.currentHeight is read once when JavaScript starts. In fast release builds that can
  * happen before the window has its insets, so it is 0 and the header slides under the status
- * bar (the app draws edge-to-edge). React Native caches the value in JavaScript, so ask the
+ * bar (the application draws edge-to-edge). React Native caches the value in JavaScript, so ask the
  * native module itself, which measures again on every call.
  */
 export function readStatusBarHeight(): number {

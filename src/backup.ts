@@ -13,7 +13,7 @@ import { Category, TrackEvent } from "./types";
 export const BACKUP_FORMAT = 1;
 const APP_ID = "Oftly";
 
-/** `icon` is a Lucide icon name, or null for a category shown by its emoji. */
+/** `icon` is a Lucide icon name or null for a category shown by its emoji. */
 export type BackupCategory = { name: string; emoji: string; icon: string | null; isDefault: boolean };
 export type BackupEvent = { category: string; occurredAt: number; note: string };
 export type Backup = {
@@ -26,7 +26,7 @@ export type Backup = {
 
 const MAX_NAME = 40;
 const MAX_EMOJI = 16;
-/** A Lucide icon name. Names this version doesn't know are kept, and shown as the emoji. */
+/** A Lucide icon name. Names this version doesn't know are kept and shown as the emoji. */
 const ICON_NAME = /^[a-z0-9-]{1,40}$/;
 const MAX_NOTE = 2000;
 
@@ -60,7 +60,7 @@ export function validateBackup(data: unknown): Backup {
     fail("This backup file is damaged (unknown format).");
   }
   if (data.format > BACKUP_FORMAT) {
-    fail("This backup was made by a newer version of Oftly. Update the app and try again.");
+    fail("This backup was made by a newer version of Oftly. Update the application and try again.");
   }
   if (!Array.isArray(data.categories) || !Array.isArray(data.events)) {
     fail("This backup file is damaged (missing categories or events).");

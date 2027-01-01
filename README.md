@@ -86,12 +86,25 @@ Oftly is an Android application built with Expo, React Native and TypeScript to 
 | :---------------------------------------------------------------------------------: |
 | <img src="assets/screenshots/light-theme/undo-event-toast-light.png" width="300" /> |
 
+### Retake the screenshots
+
+After changing the interface, run this to replace the screenshots here and in the store listing:
+
+```bash
+./scripts/take_screenshots.sh
+```
+
+It installs the release build on an Android emulator, fills it with example events and removes it afterwards.
+It needs the Android SDK, Python 3 and Pillow (`python3 -m pip install Pillow`).
+If a screen is added or renamed, update the list in [`scripts/screenshots_app.py`](scripts/screenshots_app.py). The
+pictures for the store are chosen in [`scripts/screenshots.conf`](scripts/screenshots.conf).
+
 ---
 
 ## Project structure
 
 ```
-App.tsx                        App state, actions (record, undo, backup/import) and tab switching
+App.tsx                        Application state, actions (record, undo, backup/import) and tab switching
 src/db.ts                      SQLite schema and migrations, queries, transactional backup import
 src/types.ts                   Category and event types
 src/backup.ts                  Backup contents: build and validate
@@ -100,15 +113,16 @@ src/backupFile.ts              Save, share and pick backup files
 src/files.ts                   Shared file helpers (share sheet, folder picker, cache clean-up)
 src/statistics.ts              Derived counts, intervals and 7-day totals
 src/theme.ts                   Light/dark palettes and shared styles (useTheme)
-src/icons.ts                   Every Lucide icon the app uses, and the category icon set
+src/icons.ts                   Every Lucide icon the application uses and the category icon set
 src/format.ts                  Date, time and duration formatting
 src/exportCsv.ts               CSV export
 src/statusBarHeight.ts         Status bar height, so content starts below it
 src/screens/                   Track, History, Statistics and Settings screens
 src/components/                Buttons, category icon, modals (add category, add/edit event), undo toast
 plugins/withOfflineRelease.js  Removes the INTERNET permission from release builds
-plugins/withAccentColor.js     Gives native Android dialogues (date/time pickers) the app's accent colour
+plugins/withAccentColor.js     Gives native Android dialogues (date/time pickers) the application's accent colour
 scripts/check-licenses.js      Fails if a shipped dependency is not free/open source
+scripts/take_screenshots.sh    Takes the screenshots on an emulator, with example events
 test/                          Test helpers: fake SQLite (Node's node:sqlite), fixtures, mocks
 ```
 
@@ -118,7 +132,7 @@ test/                          Test helpers: fake SQLite (Node's node:sqlite), f
 
 - Node.js 22.13 or newer (the tests use Node's built-in `node:sqlite`)
 - npm
-- Android phone with Expo Go, or Android Studio/emulator
+- Android phone with Expo Go or Android Studio/emulator
 
 ## Running application
 
@@ -160,7 +174,7 @@ cd android && ./gradlew :app:assembleRelease
 The APK is written to `android/app/build/outputs/apk/release/app-release.apk`. Without your 
 keystore it is signed with the debug key, which is fine for testing on your device.
 
-Pushing a version tag (e.g. `v1.0.0`) runs the same steps in GitHub Actions, signs the APK and AAB,
+Pushing a version tag (e.g. `v1.0.0`) runs the same steps in GitHub Actions, signs the APK and AAB
 and attaches them to a GitHub release with a software bill of materials (SBOM); see
 [Releasing the application](docs/DEVELOPER_NOTES.md#releasing-the-application).
 
@@ -169,15 +183,15 @@ and attaches them to a GitHub release with a software bill of materials (SBOM); 
 
 ## Data and privacy
 
-- Event data is stored in the app's local SQLite database (`oftly.db`).
+- Event data is stored in the application's local SQLite database (`oftly.db`).
 - No account or cloud sync is configured.
-- Android's automatic cloud backup is disabled. Uninstalling the app deletes its database, so save a backup file regularly (Settings --> Export backup).
-- The app does not automatically detect sneezes or coughs; each event is recorded when the user taps its button.
+- Android's automatic cloud backup is disabled. Uninstalling the application deletes its database, so save a backup file regularly (Settings --> Export backup).
+- The application does not automatically detect sneezes or coughs; each event is recorded when the user taps its button.
 
 ## F-Droid metadata
 
 This project includes [Fastlane](https://docs.fastlane.tools/getting-started/android/metadata/)
-compatible metadata. This ensures that the app's listing, descriptions and changelogs are
+compatible metadata. This ensures that the application's listing, descriptions and changelogs are
 maintained directly within source control for FOSS repository compatibility.
 
 Location: `fastlane/metadata/android/en-GB/`
@@ -185,7 +199,7 @@ Location: `fastlane/metadata/android/en-GB/`
 ## Contributing and documentation
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, check and submit changes
-- [docs/DEVELOPER_NOTES.md](docs/DEVELOPER_NOTES.md): architecture, dependency upgrades, releases, app icon
+- [docs/DEVELOPER_NOTES.md](docs/DEVELOPER_NOTES.md): architecture, dependency upgrades, releases, application icon
 - [docs/BACKUP_FORMAT.md](docs/BACKUP_FORMAT.md): the published backup file specification (a SQLite `.db` file), so other programs can read and write Oftly data
 - [CHANGELOG.md](CHANGELOG.md), [SECURITY.md](SECURITY.md), [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
 - [Other FOSS projects](docs/FOSS_PROJECTS.md) by the same developer
@@ -195,7 +209,7 @@ Location: `fastlane/metadata/android/en-GB/`
 Oftly is released under the [MIT Licence](LICENSE).
 
 The project follows the [REUSE specification](https://reuse.software): source files carry SPDX
-copyright and licence headers, other files are covered by [REUSE.toml](REUSE.toml), and CI runs
+copyright and licence headers, other files are covered by [REUSE.toml](REUSE.toml) and CI runs
 `reuse lint`. Each release includes a CycloneDX software bill of materials (SBOM) listing every
 bundled dependency and its licence.
 

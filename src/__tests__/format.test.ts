@@ -122,7 +122,7 @@ describe("ago", () => {
 });
 
 describe("formatTime / formatDate", () => {
-  it("formats as day, short month and year, and a 12-hour time", () => {
+  it("formats as day, short month and year and a 12-hour time", () => {
     const ts = at(2026, 12, 13, 14, 33, 38);
     expect(`${formatDate(ts)} · ${formatTime(ts)}`).toBe("13 Dec, 2026 · 2:33:38 PM");
   });
@@ -137,7 +137,7 @@ describe("formatTime / formatDate", () => {
     expect(formatTime(at(2026, 6, 15, hour, minute, second))).toBe(expected);
   });
 
-  it("uses three-letter month names, and no leading zero on the day", () => {
+  it("uses three-letter month names and no leading zero on the day", () => {
     expect(formatDate(at(2026, 1, 5))).toBe("5 Jan, 2026");
     expect(formatDate(at(2026, 9, 30))).toBe("30 Sep, 2026");
   });

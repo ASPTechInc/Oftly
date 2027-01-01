@@ -6,7 +6,7 @@
 
 <!--
 Briefly describe what this pull request changes and why.
-Link any related issues, discussions, or proposals.
+Link any related issues, discussions or proposals.
 -->
 
 ## Related issue
@@ -34,7 +34,7 @@ Describe how you tested these changes.
 
 * [ ] `npm run check` passes (type check + Expo dependency check + FOSS licence check)
 * [ ] `npx expo export --platform android` bundles without errors
-* [ ] Manually tested in the app (light and dark mode for UI changes)
+* [ ] Manually tested in the application (light and dark mode for UI changes)
 * [ ] Existing data still loads (for changes to `src/db.ts`)
 
 **Tested with:**
@@ -54,7 +54,7 @@ Remove this section if it is not applicable.
 
 <!--
 Does this change break existing behaviour, stored data or CSV export format?
-Database schema changes must keep existing users' events readable, and older backup files must
+Database schema changes must keep existing users' events readable and older backup files must
 still import.
 If yes, describe what users need to do.
 -->

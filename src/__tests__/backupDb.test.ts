@@ -62,7 +62,7 @@ it("recognises SQLite files by their header", () => {
 describe("rejects files that are not usable backups", () => {
   it.each([
     ["not a SQLite file", async () => new TextEncoder().encode("hello"), /not a Oftly backup/],
-    ["another app's database", () => databaseFrom("CREATE TABLE notes (text TEXT);"), /not a Oftly backup/],
+    ["another application's database", () => databaseFrom("CREATE TABLE notes (text TEXT);"), /not a Oftly backup/],
     [
       "a view in place of a table",
       () =>
@@ -74,7 +74,7 @@ describe("rejects files that are not usable backups", () => {
       /not a Oftly backup/,
     ],
     [
-      "the wrong app",
+      "the wrong application",
       () => databaseFrom(VALID_TABLES + "INSERT INTO meta VALUES ('app', 'Other'), ('format', '1');"),
       /not a Oftly backup/,
     ],

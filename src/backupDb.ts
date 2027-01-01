@@ -7,7 +7,7 @@ import { Backup, BACKUP_FORMAT, validateBackup } from "./backup";
 
 /**
  * Backup files: a standalone SQLite database (see docs/BACKUP_FORMAT.md). It has its
- * simple tables, not a copy of the app's database, so the app's schema can change freely
+ * simple tables, not a copy of the application's database, so the application's schema can change freely
  * and categories stay referenced by name.
  */
 

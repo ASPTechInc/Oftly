@@ -12,7 +12,7 @@ it("falls back to system for missing or unknown values", () => {
   expect(parseThemePreference("light")).toBe("light");
 });
 
-it("overrides the colour scheme, or clears the override for system", () => {
+it("overrides the colour scheme or clears the override for system", () => {
   const spy = jest.spyOn(Appearance, "setColorScheme").mockImplementation(() => {});
   applyThemePreference("dark");
   applyThemePreference("light");

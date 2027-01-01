@@ -81,7 +81,7 @@ jobs:
       - name: Type check, Expo dependency check and FOSS licence check
         run: npm run check
 
-      # Software bill of materials: every npm package shipped in the app, with its version and
+      # Software bill of materials: every npm package shipped in the application, with its version and
       # licence, in CycloneDX format. Published alongside the APK so users can audit it.
       # `npm sbom` needs npm 9.5 or newer (Node 22 ships npm 10).
       - name: Generate SBOM (CycloneDX)

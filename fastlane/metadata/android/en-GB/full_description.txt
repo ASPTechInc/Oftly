@@ -1,4 +1,4 @@
-Oftly is a free and open-source (FOSS) app for logging recurring symptoms or events, such as sneezing, coughing, nose blowing or hiccups. Tap once when it happens and Oftly saves the time for you.
+Oftly is a free and open-source (FOSS) application for logging recurring symptoms or events, such as sneezing, coughing, nose blowing or hiccups. Tap once when it happens and Oftly saves the time for you.
 
 Key Features:
 - One-tap logging: Record an event instantly, with an optional note.

@@ -73,7 +73,7 @@ it("hides 'Export backup' where it isn't supported", async () => {
   expect(screen.getByRole("button", { name: "Share backup file" })).toBeOnTheScreen();
 });
 
-it("shows the app version", async () => {
+it("shows the application version", async () => {
   await renderSettings();
   expect(screen.getByText(`Oftly v${appConfig.expo.version}`)).toBeOnTheScreen();
 });

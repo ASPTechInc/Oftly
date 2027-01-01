@@ -19,10 +19,10 @@ Oftly stores everything on the device and has no server or account system, so
 the most relevant issues are ones that could expose or corrupt a user's locally
 stored events, for example:
 
-- other apps being able to read Oftly's SQLite database (`oftly.db`)
+- other applications being able to read Oftly's SQLite database (`oftly.db`)
 - the CSV export leaking data beyond the destination the user picks in the share sheet
 - malformed input (category names, notes, imported data) corrupting the database
-- vulnerable dependencies that are shipped inside the app
+- vulnerable dependencies that are shipped inside the application
 
 Issues that require a rooted device or physical access to an unlocked phone are
 generally out of scope.
@@ -37,7 +37,7 @@ When reporting, include:
 - potential impact
 - any suggested mitigation or fix
 
-Please do not include real health data from your use of the app.
+Please do not include real health data from your use of the application.
 
 ## Response expectations
 

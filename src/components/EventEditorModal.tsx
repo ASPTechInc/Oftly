@@ -20,7 +20,7 @@ import { Category, TrackEvent } from "../types";
 import { CategoryIcon } from "./CategoryIcon";
 import { PrimaryButton } from "./PrimaryButton";
 
-/** "edit" an existing event, or "add" a new one at a chosen (past) time. */
+/** "edit" an existing event or "add" a new one at a chosen (past) time. */
 export type EditorTarget = { kind: "edit"; event: TrackEvent } | { kind: "add"; categoryId?: number };
 
 export type EditorValues = { categoryId: number; occurredAt: number; note: string };

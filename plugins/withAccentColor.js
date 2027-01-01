@@ -5,7 +5,7 @@
 // Expo config plugin: sets the Android theme's colorAccent.
 //
 // Native Android UI that Oftly does not draw itself (the date and time picker dialogues and
-// system alerts such as "Delete event?") is coloured by the app theme's colorAccent, which
+// system alerts such as "Delete event?") is coloured by the application theme's colorAccent, which
 // otherwise falls back to Android's default teal. This sets it to Oftly's coral, using the
 // same readable shades as accentText in src/theme.ts: a deeper coral on light dialogues and a
 // lighter coral on dark ones.

@@ -11,7 +11,7 @@ let database: SQLite.SQLiteDatabase | null = null;
 const DEFAULTS_SEEDED_KEY = "defaultCategoriesSeeded";
 
 /**
- * Starter categories: name, the emoji they were first seeded with, and their icon. A null icon
+ * Starter categories: name, the emoji they were first seeded with and their icon. A null icon
  * means the category is shown by its emoji, because no Lucide icon depicts it as clearly.
  */
 const DEFAULT_CATEGORIES: readonly (readonly [name: string, emoji: string, icon: string | null])[] = [
@@ -26,7 +26,7 @@ const ICON_NAME = /^[a-z0-9-]{1,40}$/;
 
 /**
  * Gives starter categories their icon if they have none yet: development databases from before
- * icons, and backups without icons. Only categories still named and decorated as seeded change.
+ * icons and backups without icons. Only categories still named and decorated as seeded change.
  */
 async function addDefaultIcons(conn: SQLite.SQLiteDatabase) {
   for (const [name, emoji, icon] of DEFAULT_CATEGORIES) {
@@ -99,7 +99,7 @@ function db() {
   return database;
 }
 
-/** Reads an app setting, or null if it has never been set. Settings are not part of backups. */
+/** Reads an application setting or null if it has never been set. Settings are not part of backups. */
 export async function getSetting(key: string): Promise<string | null> {
   const row = await db().getFirstAsync<{ value: string }>("SELECT value FROM settings WHERE key = ?", key);
   return row?.value ?? null;
@@ -117,7 +117,7 @@ export async function getCategories(): Promise<Category[]> {
   return db().getAllAsync<Category>("SELECT * FROM categories ORDER BY name COLLATE NOCASE");
 }
 
-/** Adds a custom category with a Lucide icon name (see CATEGORY_ICONS), or null for emoji only. */
+/** Adds a custom category with a Lucide icon name (see CATEGORY_ICONS) or null for emoji only. */
 export async function addCategory(name: string, icon: string | null, emoji = "📌") {
   const clean = name.trim();
   if (!clean) throw new Error("Enter a category name.");

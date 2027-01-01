@@ -1,6 +1,6 @@
 {
   // Run Oftly on Android from the Run and Debug panel (F5).
-  // Each configuration builds the native app, installs it, starts Metro and opens the app.
+  // Each configuration builds the native application, installs it, starts Metro and opens the application.
   // Expo boots the chosen emulator itself if it is not already running.
   "version": "0.2.0",
   "configurations": [

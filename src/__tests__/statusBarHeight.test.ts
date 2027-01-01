@@ -91,7 +91,7 @@ describe("useStatusBarHeight", () => {
     expect(TurboModuleRegistry.get).toHaveBeenCalledTimes(41);
   });
 
-  it("measures again when the app returns to the foreground, e.g. after rotating", async () => {
+  it("measures again when the application returns to the foreground, e.g. after rotating", async () => {
     setOS("android");
     height = 30;
     const { result } = await renderHook(() => useStatusBarHeight());

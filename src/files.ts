@@ -8,7 +8,7 @@ import * as Sharing from "expo-sharing";
 
 const EXPORT_PREFIX = "oftly-";
 
-/** How a file's contents string is written: as text, or as Base64-encoded bytes. */
+/** How a file's contents string is written: as text or as Base64-encoded bytes. */
 export type FileEncoding = "utf8" | "base64";
 const writeOptions = (encoding: FileEncoding) => ({
   encoding: encoding === "base64" ? FileSystem.EncodingType.Base64 : FileSystem.EncodingType.UTF8,
@@ -21,7 +21,7 @@ export function exportBaseName(kind: string, now = new Date()) {
 }
 
 /**
- * Deletes earlier export files from the app's cache so copies of the user's data
+ * Deletes earlier export files from the application's cache so copies of the user's data
  * do not pile up there. Best effort: failures are ignored.
  */
 export async function clearOldExports() {
@@ -33,7 +33,7 @@ export async function clearOldExports() {
       names.filter(n => n.startsWith(EXPORT_PREFIX)).map(n => FileSystem.deleteAsync(dir + n, { idempotent: true })),
     );
   } catch {
-    // Nothing to clean up, or the cache is unavailable.
+    // Nothing to clean up or the cache is unavailable.
   }
 }
 
